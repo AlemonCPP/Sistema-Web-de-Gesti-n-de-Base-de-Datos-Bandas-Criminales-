@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:100,200,300,400,500,600,700,800,900" rel="stylesheet">
+
+    <title>VigilanciaSLP</title>
+    
+    <!-- Bootstrap core CSS -->
+    <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Additional CSS Files -->
+    <link rel="stylesheet" href="assets/css/fontawesome.css">
+    <link rel="stylesheet" href="assets/css/templatemo-grad-school.css">
+    <link rel="stylesheet" href="assets/css/owl.css">
+    <link rel="stylesheet" href="assets/css/lightbox.css">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=default"></script>
+   
+  <?php
+session_start();
+
+// Verifica si el usuario ha iniciado sesión
+if (isset($_SESSION['username']) && isset($_SESSION['tipo'])) {
+    $username = $_SESSION['username'];
+    $tipo = $_SESSION['tipo'];
+    $rol = ($tipo == 0) ? "Administrador" : "Consultor";
+} else {
+    // Si no ha iniciado sesión, redirige a la página de inicio de sesión
+    header("Location: /proyectoWeb2/login.php");
+    exit();
+}
+?>
+
+  </head>
+
+<body>
+
+   
+  <!--header-->
+  <header class="main-header clearfix" role="header">
+    <div class="logo">
+      <a href="#"><em>Vigilancia</em> SLP</a>
+    </div>
+    <a href="#menu" class="menu-link"><i class="fa fa-bars"></i></a>
+    <nav id="menu" class="main-nav" role="navigation">
+      <ul class="main-menu">
+        <li><a href="index.html">Inicio</a></li>
+        <li class="has-submenu"><a href="#">Zonas</a>
+          <ul class="sub-menu">
+            <li>
+              <form onsubmit="cambiarUbicacionMapa(event)" style="padding: 10px;">
+               
+                <select id="zona" name="zona" required style="width: 150px; margin-top: 5px;">
+                    <option value="" disabled selected>-- Elige una zona --</option>
+                    <option value="zona-norte">Zona Norte</option>
+                    <option value="zona-sur">Zona Sur</option>
+                    <option value="zona-este">Zona Este</option>
+                    <option value="zona-oeste">Zona Oeste</option>
+                    <option value="zona-centro">Zona Centro</option>
+                </select>
+                <input type="submit" value="Ver" style="background-color: #fca311; color: #0d1b2a; border: none; padding: 5px 10px; margin-top: 10px;">
+              </form>
+            </li>
+          </ul>
+        </li>
+        <li class="has-submenu"><a href="#section2">Ayuda</a>
+          <ul class="sub-menu">
+            <li><a href="#section2">FAQ</a></li>
+            <li><a href="#section3">Solicitud </a></li>
+          
+          </ul>
+        </li>
+          
+       
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ***** Main Banner Area Start ***** -->
+
+  <!-- ***** Main Banner Area End ***** -->
+
+
+   <section class="section contact" data-section="section6">
+    <div class="container">
+      <div class="row">
+        
+      
+         <style>
+           .form-container {
+            background-color: #1b263b; /* Fondo más claro para contraste */
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            width: 300px;
+        }
+
+        .form-container label {
+            color: #fca311; /* Naranja */
+            font-weight: bold;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .form-container select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #fca311; /* Borde naranja */
+            border-radius: 5px;
+            background-color: #e0e1dd; /* Fondo claro para contraste */
+            color: #0d1b2a; /* Texto azul oscuro */
+        }
+
+        .form-container input[type="submit"] {
+            width: 100%;
+            padding: 10px;
+            background-color: #fca311; /* Botón naranja */
+            color: #0d1b2a; /* Texto azul oscuro */
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .form-container input[type="submit"]:hover {
+            background-color: #ffba08; /* Naranja más claro al pasar el ratón */
+        }
+          .colum {
+        -ms-flex: 0 0 50%;
+        flex: 0 0 50%;
+        max-width: 50%;
+        padding-right:100px ;
+        
+
+        }
+        .map{
+          margin-top: 100px;
+            
+          height: 700px;
+           width: 1124px; 
+           display: inline-block;
+        }
+
+         </style>
+        
+        <div class="colum" style="text-align: center;">
+        <div id="map" class="map"></div>
+
+          </div>
+          <div class="col-md-12">
+          <div class="section-heading">
+           
+          </div>
+        </div>
+          <script>(g=>{var h,a,k,p="The Google Maps JavaScript API",c="google",l="importLibrary",q="__ib__",m=document,b=window;b=b[c]||(b[c]={});var d=b.maps||(b.maps={}),r=new Set,e=new URLSearchParams,u=()=>h||(h=new Promise(async(f,n)=>{await (a=m.createElement("script"));e.set("libraries",[...r]+"");for(k in g)e.set(k.replace(/[A-Z]/g,t=>"_"+t[0].toLowerCase()),g[k]);e.set("callback",c+".maps."+q);a.src=`https://maps.${c}apis.com/maps/api/js?`+e;d[q]=f;a.onerror=()=>h=n(Error(p+" could not load."));a.nonce=m.querySelector("script[nonce]")?.nonce||"";m.head.append(a)}));d[l]?console.warn(p+" only loads once. Ignoring:",g):d[l]=(f,...n)=>r.add(f)&&u().then(()=>d[l](f,...n))})
+        ({key: "AIzaSyCH8LF9dffV1ZDPOzx_IaECUZu-dixO__M", v: "weekly"});</script>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section why-us" data-section="section2">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="section-heading">
+            <h2>Preguntas Frecuentes</h2>
+          </div>
+        </div>
+        <div class="col-md-12">
+          <div id='tabs'>
+            <ul>
+              <li><a href='#tabs-1'>Pregunta 1</a></li>
+              <li><a href='#tabs-2'>Pregunta 2</a></li>
+              <li><a href='#tabs-3'>Pregunta 3</a></li>
+            </ul>
+            <section class='tabs-content'>
+              <article id='tabs-1'>
+                <div class="row">
+                  <div class="col-md-6">
+                    <img src="assets/images/tema1.jpg" alt="">
+                  </div>
+                  <div class="col-md-6">
+                    <h4>¿Para qué sirve la página Vigilancia SLP?</h4>
+                    <p> Vigilancia SLP es una plataforma diseñada para ayudar a los ciudadanos a conocer mejor las pandillas y grupos delictivos en su zona. A través de un mapa interactivo, puedes consultar información relevante sobre estos grupos, incluyendo su peligrosidad, delitos asociados, y ubicación de reuniones. Esto permite a los ciudadanos mantenerse informados y tomar precauciones.</p>
+                  </div>
+                </div>
+              </article>
+              <article id='tabs-2'>
+                <div class="row">
+                  <div class="col-md-6">
+                    <img src="assets/images/apoyo.jpg" alt="">
+                  </div>
+                  <div class="col-md-6">
+                    <h4>¿Quién puede acceder a la información detallada y hacer cambios en la plataforma?</h4>
+                    <p>Si tienes alguna duda, problema o necesitas asistencia técnica, puedes ponerte en contacto con nuestro equipo de soporte a través del formulario de contacto en la sección "Ayuda" o enviando un correo electrónico a nuestro equipo en soporte@vigilanciaslp.com. Nos comprometemos a responder en un plazo de 24 a 48 horas.</p> 
+              
+                  </div>
+                </div>
+              </article>
+              <article id='tabs-3'>
+                <div class="row">
+                  <div class="col-md-6">
+                    <img src="assets/images/ciudadana.jpg" alt="">
+                  </div>
+                  <div class="col-md-6">
+                    <h4>¿Cómo puedo contactar a soporte si tengo dudas o problemas con la plataforma?</h4>
+                    <p> La plataforma tiene diferentes niveles de acceso. Los ciudadanos pueden consultar información general sobre las pandillas en su zona, mientras que los administradores tienen permisos para registrar, actualizar y gestionar la información de manera más detallada. Los consultores pueden acceder a la información detallada, pero no tienen permiso para realizar modificaciones. Esto garantiza que los datos sean seguros y que solo personas autorizadas puedan editarlos.</p>
+                  </div>
+                </div>
+              </article>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ <section class="section coming-soon" data-section="section3">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-7 col-xs-12">
+        <div class="col-md-6">
+          <img src="assets/images/ciberseguridad.png" alt="Ciberseguridad">
+        </div>
+      </div>
+      <div class="col-md-5">
+        <div class="right-content">
+          <div class="top-content">
+            <h6>Si estás interesado o necesitas ayuda, <em>envíanos</em> tus datos para contactarte</h6>
+          </div>
+          <form id="contact" action="assets/php/send_email.php" method="post">
+            <div class="row">
+              <div class="col-md-12">
+                <fieldset>
+                  <input name="name" type="text" class="form-control" id="name" placeholder="Nombre" aria-label="Nombre" required>
+                </fieldset>
+              </div>
+              <div class="col-md-12">
+                <fieldset>
+                  <input name="email" type="email" class="form-control" id="email" placeholder="Email" aria-label="Email" required>
+                </fieldset>
+              </div>
+              <div class="col-md-12">
+                <fieldset>
+                  <textarea name="message" class="form-control styled-textarea" id="message" placeholder="Escribe tu mensaje o consulta" aria-label="Mensaje" required></textarea>
+                </fieldset>
+              </div>
+              <div class="col-md-12">
+                <fieldset>
+                  <button type="submit" id="form-submit" class="button">Enviar</button>
+                </fieldset>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+  </section>
+
+  <style> 
+    /* Estilos para el textarea */
+.styled-textarea {
+  width: 100%;
+  height: 150px;
+  padding: 10px;
+  resize: vertical;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 16px;
+  color: #333;
+  background-color: #f9f9f9;
+}
+
+.styled-textarea:focus {
+  border-color: #007bff;
+  outline: none;
+  box-shadow: 0 0 8px rgba(0, 123, 255, 0.25);
+}
+.bodyContent{
+  padding-right: 220px;
+  padding-left: 220px;
+}
+  </style>
+
+
+ 
+
+  <footer>
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12">
+          <p><i class="fa fa-copyright"></i> Vigilancia SLP 
+          
+           | by: <a href="#" rel="sponsored" target="_parent">182883</a></p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    
+
+
+async function initMap() {
+  const { Map } = await google.maps.importLibrary("maps");
+
+  map = new Map(document.getElementById("map"), {
+    center: {lat:22.153483327953207 , lng:-100.97437662727536 },
+    zoom: 14,
+  });
+
+
+              var infoWindow = new google.maps.InfoWindow;
+              downloadUrl('http://localhost/proyectoWeb2/index/xml.php', function(data) {
+                  var xml = data.responseXML;
+                  var markers = xml.documentElement.getElementsByTagName('marker');
+                  Array.prototype.forEach.call(markers, function(markerElem) {
+                      var id_pandilla = markerElem.getAttribute('id_pandilla');
+                      var nombre = markerElem.getAttribute('nombre');
+                      var zona = markerElem.getAttribute('zona');
+                      var descripcion = markerElem.getAttribute('descripcion');
+                      var lider = markerElem.getAttribute('lider');
+                      
+                      var peligrosidad = markerElem.getAttribute('peligrosidad');
+                      
+                      var point = new google.maps.LatLng(
+                          parseFloat(markerElem.getAttribute('lat')),
+                          parseFloat(markerElem.getAttribute('lng')));
+                      const contentString =
+                          '<div id="content">' +
+                          '<div id="siteNotice">' +
+                          "</div>" +
+                          '<center>'+
+                          '<h1 id="firstHeading" class="firstHeading">'+ nombre +  '</h1>' +
+                          '</center>'+
+                          '<br>'+
+                          '<div id="bodyContent">' +
+                          '<br>'+
+                          "<p><b>" + " zona:" +zona + "</p>" +
+                          "<p><b>" + " descripcion:"+ descripcion + "</p>" +
+                          "<p><b>"+ " lider:" + lider + "</p>" +
+                          "<p><b>" + " peligrosidad:"+ peligrosidad + "</p>" +
+                          "</p>" +
+                          "</div>" +
+                          "</div>";
+      
+      
+                  
+      
+               
+      
+                      var marker = new google.maps.Marker({
+                          map: map,
+                          position: point,
+                          //icon: image
+                      });
+                      marker.addListener('click', function() {
+                          infoWindow.setContent(contentString);
+                          infoWindow.open(map, marker);
+                      });
+                  });
+              });
+      
+
+}
+initMap();
+
+              // Una matriz con las coordenadas de los límites de Bucaramanga, extraídas manualmente de la base de datos GADM
+      
+             
+      
+      
+          function downloadUrl(url, callback) {
+              var request = window.ActiveXObject ?
+                  new ActiveXObject('Microsoft.XMLHTTP') :
+                  new XMLHttpRequest;
+              request.onreadystatechange = function() {
+                  if (request.readyState == 4) {
+                      request.onreadystatechange = doNothing;
+                      callback(request, request.status);
+                  }
+              };
+              request.open('GET', url, true);
+              request.send(null);
+          }
+      
+          function doNothing() {}
+
+          function cambiarUbicacionMapa(event) {
+          event.preventDefault();  // Previene el envío del formulario
+
+          const zona = document.getElementById("zona").value;
+          const ubicaciones = {
+              "zona-norte": {lat: 22.183102085101027, lng: -100.97657557204148},
+              "zona-sur": {lat: 22.126706504840566, lng: -100.9731654547061},
+              "zona-este": {lat: 22.148422198202326, lng: -101.01528298886164},
+              "zona-oeste": {lat: 22.154542847593493, lng: -100.91964854397067},
+              "zona-centro": {lat: 22.153483327953207, lng: -100.97437662727536}
+          };
+
+          if (ubicaciones[zona]) {
+              map.setCenter(ubicaciones[zona]);
+              map.setZoom(14);  // Puedes ajustar el nivel de zoom según tu preferencia
+          }
+}
+  </script>
+  <!-- Bootstrap core JavaScript -->
+    <script src="vendor/jquery/jquery.min.js"></script>
+    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <script src="assets/js/isotope.min.js"></script>
+    <script src="assets/js/owl-carousel.js"></script>
+    <script src="assets/js/lightbox.js"></script>
+    <script src="assets/js/tabs.js"></script>
+    <script src="assets/js/video.js"></script>
+    <script src="assets/js/slick-slider.js"></script>
+    <script src="assets/js/custom.js"></script>
+    <script>
+        //according to loftblog tut
+        $('.nav li:first').addClass('active');
+
+        var showSection = function showSection(section, isAnimate) {
+          var
+          direction = section.replace(/#/, ''),
+          reqSection = $('.section').filter('[data-section="' + direction + '"]'),
+          reqSectionPos = reqSection.offset().top - 0;
+
+          if (isAnimate) {
+            $('body, html').animate({
+              scrollTop: reqSectionPos },
+            800);
+          } else {
+            $('body, html').scrollTop(reqSectionPos);
+          }
+
+        };
+
+        var checkSection = function checkSection() {
+          $('.section').each(function () {
+            var
+            $this = $(this),
+            topEdge = $this.offset().top - 80,
+            bottomEdge = topEdge + $this.height(),
+            wScroll = $(window).scrollTop();
+            if (topEdge < wScroll && bottomEdge > wScroll) {
+              var
+              currentId = $this.data('section'),
+              reqLink = $('a').filter('[href*=\\#' + currentId + ']');
+              reqLink.closest('li').addClass('active').
+              siblings().removeClass('active');
+            }
+          });
+        };
+
+        $('.main-menu, .scroll-to-section').on('click', 'a', function (e) {
+          if($(e.target).hasClass('external')) {
+            return;
+          }
+          e.preventDefault();
+          $('#menu').removeClass('active');
+          showSection($(this).attr('href'), true);
+        });
+
+        $(window).scroll(function () {
+          checkSection();
+        });
+    </script>
+</body>
+</html>
